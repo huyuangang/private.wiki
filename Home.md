@@ -1,1 +1,1 @@
-Welcome to the person wiki!
+Welcome to the private wiki!
