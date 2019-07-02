@@ -10,6 +10,16 @@
 webpack核心是一个插件调用库，几乎所有的功能都是通过插件注册，然后在不同的生命周期hook去触发调用注册的插件。
 
 ## 执行流程
+
+1. 校验配置
+2. 创建compiler，合并默认配置并挂在compiler上，compiler.options
+3. 注册`NodeEnvironmentPlugin`插件，用于创建compiler的文件输入输出系统，在compiler.hooks.beforeRun执行
+4. 注册配置的插件
+5. 根据配置注册内置插件
+6. compiler.run -> compiler.hooks.beforeRun【此时完成了上述初始化工作】 -> compiler.hooks.run【这个阶段做了什么？】 -> compiler.compile
+7. compiler.compile() -> compiler.hooks.beforeCompile -> compiler.hooks.compile -> 创建compliation【触发compiler.hooks.thisCompilation、compiler.hooks.compilation】-> compiler.hooks.make -> compilation.finish -> compilation.seal -> compiler.hooks.compile -> compiler.hooks.shouldEmit -> 生成编译文件 -> compiler.hooks.emit -> compiler.hooks.done
+
+
 从lib/webpack.js说起
 
 ```js
