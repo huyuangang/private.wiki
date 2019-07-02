@@ -76,6 +76,11 @@ const webpack = (options, callback) => {
 	return compiler;
 };
 ```
+## WebpackOptionsApply
+这个类是用于准备工作，根据options注册插件。这里只介绍跟主线有关的插件。
+### EntryOptionPlugin
+用于处理options.entry
+
 
 ## 第一个核心compiler
 首先可以看到
