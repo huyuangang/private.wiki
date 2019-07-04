@@ -78,8 +78,14 @@ const webpack = (options, callback) => {
 ```
 ## WebpackOptionsApply
 这个类是用于准备工作，根据options注册插件。这里只介绍跟主线有关的插件。
+
 ### EntryOptionPlugin
-用于处理options.entry
+用于处理options.entry，最后是调用了MultiEntryPlugin、SingleEntryPlugin，主要是两个工作：
+1. 在compiler.hooks.compilation阶段给compiler添加entry依赖工厂（模块编译器）
+2. 在compiler.hooks.make阶段将entry添加到compilation的模块链上（初始依赖，从入口开始编译）
+entry的编译流程：
+在compiler.hooks.make阶段调用compilation.addEntry -> compilation._addModuleChain -> 调用buildModule -> NormalModule.build -> NormalModule.doBuild【生成编译后的代码、sourceMap】-> parser.parse【ast语法解析，通过生命周期触发amd、cmd等插件收集依赖】-> 
+
 
 
 ## 第一个核心compiler
